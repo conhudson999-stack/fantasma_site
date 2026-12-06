@@ -71,6 +71,10 @@ const revealObserver = new IntersectionObserver(
 
 revealElements.forEach(el => revealObserver.observe(el))
 
+// Tell the inline head script that scripts are running, so it keeps the
+// fade-in styles on. If this never runs, content stays visible.
+window.__fantasmaReady = true
+
 // --- Smooth scroll for anchor links ---
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', (e) => {
@@ -249,7 +253,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
 
     // Persist
-    localStorage.setItem(GHOST_KEY, nextState ? '1' : '0')
+    try { localStorage.setItem(GHOST_KEY, nextState ? '1' : '0') } catch {}
 
     // Remove transition class after animations complete
     setTimeout(() => {
@@ -282,7 +286,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   createToggleButton()
 
   // Restore persisted state
-  if (localStorage.getItem(GHOST_KEY) === '1') {
+  let ghostSaved = false
+  try { ghostSaved = localStorage.getItem(GHOST_KEY) === '1' } catch {}
+  if (ghostSaved) {
     document.body.classList.add('ghost-mode')
     startParticles()
     createScanline()
