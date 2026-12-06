@@ -6,9 +6,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        booking: resolve(__dirname, 'booking.html'),
         privacy: resolve(__dirname, 'privacy.html'),
-        camps: resolve(__dirname, 'camps.html'),
       },
     },
   },
