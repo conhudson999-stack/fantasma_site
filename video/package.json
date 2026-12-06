@@ -1,0 +1,21 @@
+{
+  "name": "fantasma-booking-reel",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts BookingReel out/booking-reel.mp4 --codec h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.450",
+    "@remotion/google-fonts": "4.0.450",
+    "@remotion/animation-utils": "4.0.450",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "4.0.450"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "typescript": "^5.3.0"
+  }
+}
