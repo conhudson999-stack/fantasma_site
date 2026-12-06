@@ -90,6 +90,14 @@ const coachesData = [
         years: '2024',
         glowColor: '#E00000',
         description: 'Returned to collegiate soccer for a graduate year at the NCAA Division 3 level in Grove City, PA. Became a consistent starter from day one, chipping in several goals and bringing Division 1 experience and leadership to the squad. Helped guide the team to a conference finalist finish in a tightly contested season.'
+      },
+      {
+        logo: '/norwin_logo.png',
+        name: 'Norwin High School',
+        location: 'North Huntingdon, PA',
+        years: 'Fall 2026',
+        glowColor: '#EEC03F',
+        description: 'Served as assistant coach for the Norwin boys varsity team, helping lead the Knights to an undefeated regular season at 17-0-1. Norwin earned the No. 1 seed in the playoffs for the first time in school history, and the coaching staff was named District Coach of the Year.'
       }
     ]
   },
