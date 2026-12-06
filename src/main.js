@@ -64,7 +64,7 @@ const coachesData = [
   {
     id: 'connor-hudson',
     name: 'Connor Hudson',
-    title: 'Head Coach — Pittsburgh (Founder)',
+    title: 'Head Coach — Wilmington, NC (Founder)',
     photo: '/connor-profile.jpeg',
     bio: 'Former NCAA Division 1 and semi-professional player whose deep, unconditional love for the game drives everything he does. Connor founded Fantasma to provide elite training from coaches you can trust, while serving the ultimate goal of spreading the word of God.',
     teams: [
@@ -113,9 +113,9 @@ const coachesData = [
   {
     id: 'colton-hudson',
     name: 'Colton Hudson',
-    title: 'Head Coach — Grove City / Slippery Rock',
+    title: 'Head Coach — Pittsburgh, PA',
     photo: '/colton-profile.jpeg',
-    bio: 'NCAA DIII All-American and WPIAL champion whose relentless work ethic and love for competing have defined his career. Colton is a born leader who captained teams at every level and thrives in the biggest moments.',
+    bio: 'Two-time NCAA DIII All-American, two-time Conference Defensive Player of the Year, and WPIAL champion whose relentless work ethic and love for competing have defined his career. Colton is a born leader who captained teams at every level and thrives in the biggest moments.',
     teams: [
       {
         logo: '/FR_logo.png',

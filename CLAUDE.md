@@ -1,7 +1,7 @@
 # Fantasma Football — Claude Code Context
 
 ## Project
-Elite soccer training business, Pittsburgh PA. Owner: Connor Hudson.
+Elite soccer training business. Connor is based in Wilmington, NC; Colton in Pittsburgh, PA. Owner: Connor Hudson.
 Live site: https://fantasmafootball.com
 Vercel dashboard: https://vercel.com/connor-hudsons-projects/fantasma-site
 Instagram: @fantasmafootball

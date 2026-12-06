@@ -57,7 +57,7 @@ function confirmationHTML(name) {
     <!-- Footer -->
     <div style="padding:32px;text-align:center">
       <div style="font-size:11px;color:rgba(248,247,244,0.2);letter-spacing:2px">
-        FANTASMA FOOTBALL &middot; PITTSBURGH, PA
+        FANTASMA FOOTBALL &middot; WILMINGTON, NC &middot; PITTSBURGH, PA
       </div>
       <div style="margin-top:8px">
         <a href="https://fantasmafootball.com" style="font-size:11px;color:rgba(197,179,88,0.4);letter-spacing:1px;text-decoration:none">fantasmafootball.com</a>
