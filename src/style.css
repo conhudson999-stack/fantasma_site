@@ -1540,205 +1540,35 @@ body::after {
 /* ============================================
    CONTACT
    ============================================ */
-.contact {
-  position: relative;
-  overflow: hidden;
-}
-
-.contact-watermark {
-  position: absolute;
-  top: 50%;
-  left: -3%;
-  transform: translateY(-50%);
-  font-family: var(--font-display);
-  font-size: clamp(8rem, 18vw, 22rem);
-  color: var(--dark-text);
-  opacity: 0.03;
-  white-space: nowrap;
-  pointer-events: none;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  user-select: none;
-}
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: start;
-}
-
-/* --- Left column: editorial header + contact info --- */
-.contact-header {
-  padding-top: 20px;
-}
-
-.contact-header .section-tag {
-  text-align: left;
-}
-
-.contact-title {
-  font-family: var(--font-display);
-  font-size: clamp(4rem, 7vw, 7.5rem);
-  line-height: 0.92;
-  letter-spacing: 0.02em;
-  color: var(--dark-text);
-  margin-bottom: 32px;
-}
-
-.contact-gold-line {
-  width: 0;
-  height: 3px;
-  background: var(--gold);
-  margin-bottom: 28px;
-  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.contact-gold-line.is-visible {
-  width: 80px;
-}
-
-.contact-subtitle {
-  font-size: 1.05rem;
-  font-weight: 300;
-  color: var(--dark-text-dim);
-  line-height: 1.7;
-  max-width: 400px;
-  margin-bottom: 48px;
-}
-
-/* Contact details with gold vertical bars */
-.contact-details {
+.contact-simple {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-
-.contact-detail {
-  display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 24px;
+  text-align: center;
 }
 
-.contact-detail-bar {
-  width: 4px;
-  height: 36px;
-  background: var(--gold);
-  border-radius: 2px;
-  flex-shrink: 0;
+.contact-simple .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.contact-detail-label {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--dark-text-muted);
-  margin-bottom: 2px;
-}
-
-.contact-detail-value {
-  display: block;
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--dark-text);
-}
-
-/* --- Right column: form with underline fields --- */
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding: 40px;
-  background: var(--cream-alt);
-  border-radius: var(--radius-lg);
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  position: relative;
-}
-
-.form-group label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--dark-text-dim);
-  margin-bottom: 8px;
-}
-
-.form-group input,
-.form-group textarea {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid rgba(10, 10, 10, 0.25);
-  border-radius: 0;
-  padding: 12px 0;
-  color: var(--dark-text);
-  font-family: var(--font-body);
+.contact-email {
   font-size: 1.05rem;
-  font-weight: 300;
-  transition: border-color 0.4s ease;
-  outline: none;
-  resize: vertical;
+  color: var(--dark-text-dim);
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: rgba(10, 10, 10, 0.5);
-  font-weight: 300;
+.contact-email a {
+  color: var(--dark-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: var(--gold);
-}
-
-/* Animated underline accent on focus */
-.form-group::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--gold);
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.form-group:focus-within::after {
-  width: 100%;
-}
-
-.contact-form .btn-full {
-  margin-top: 12px;
-  align-self: flex-start;
-  padding: 16px 48px;
-  width: auto;
-}
-
-.form-success {
-  text-align: left;
-  padding: 40px 0;
-}
-
-.form-success h3 {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4vw, 4rem);
+.contact-email a:hover {
   color: var(--gold);
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-  line-height: 1;
-}
-
-.form-success p {
-  color: var(--dark-text-dim);
-  font-weight: 300;
-  font-size: 1.05rem;
 }
 
 /* ============================================
@@ -2033,24 +1863,6 @@ body::after {
   .coaches-carousel-card:nth-child(even) { --step-y: 14px; }
   .coaches-carousel-card:not(:last-child)::after { width: 32px; }
   .coaches-team-info { padding: 28px 32px; min-height: 160px; }
-
-  .contact-layout {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-
-  .contact-title {
-    font-size: clamp(3.5rem, 10vw, 5rem);
-  }
-
-  .contact-subtitle {
-    max-width: 100%;
-  }
-
-  .contact-form .btn-full {
-    align-self: stretch;
-    width: 100%;
-  }
 
   .footer-content {
     grid-template-columns: 1fr 1fr;
@@ -3488,60 +3300,13 @@ body.ghost-mode .coaches-team-info-desc {
 }
 
 /* --- Contact Ghost --- */
-body.ghost-mode .contact-title {
-  color: #e0eef5;
-}
-
-body.ghost-mode .contact-subtitle {
+body.ghost-mode .contact-email {
   color: rgba(150, 210, 220, 0.5);
 }
 
-body.ghost-mode .contact-watermark {
-  color: rgba(0, 255, 200, 0.02);
-}
-
-body.ghost-mode .contact-gold-line {
-  background: linear-gradient(to right, #00ffc8, transparent);
-}
-
-body.ghost-mode .contact-detail-bar {
-  background: #00ffc8;
-  box-shadow: 0 0 6px rgba(0, 255, 200, 0.4);
-}
-
-body.ghost-mode .contact-detail-label {
-  color: rgba(0, 255, 200, 0.4);
-}
-
-body.ghost-mode .contact-detail-value {
+body.ghost-mode .contact-email a {
   color: #c0d8e8;
-}
-
-body.ghost-mode .contact-form {
-  background: rgba(0, 255, 200, 0.02);
-  border-color: rgba(0, 255, 200, 0.08);
-}
-
-body.ghost-mode .contact-form label {
-  color: rgba(150, 210, 220, 0.6);
-}
-
-body.ghost-mode .contact-form input,
-body.ghost-mode .contact-form textarea {
-  background: rgba(0, 255, 200, 0.03);
-  border-color: rgba(0, 255, 200, 0.1);
-  color: #c0d8e8;
-}
-
-body.ghost-mode .contact-form input::placeholder,
-body.ghost-mode .contact-form textarea::placeholder {
-  color: rgba(150, 210, 220, 0.25);
-}
-
-body.ghost-mode .contact-form input:focus,
-body.ghost-mode .contact-form textarea:focus {
-  border-color: rgba(0, 255, 200, 0.3);
-  box-shadow: 0 0 12px rgba(0, 255, 200, 0.08);
+  text-decoration-color: #00ffc8;
 }
 
 /* --- Footer Ghost --- */
