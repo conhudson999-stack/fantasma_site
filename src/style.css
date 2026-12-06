@@ -1541,6 +1541,10 @@ body::after {
 /* ============================================
    CONTACT
    ============================================ */
+.contact .section-header {
+  margin-bottom: 32px;
+}
+
 .contact-simple {
   display: flex;
   flex-direction: column;
