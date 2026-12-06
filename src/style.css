@@ -1210,7 +1210,8 @@ body::after {
 
 .coaches-layout {
   display: grid;
-  grid-template-columns: 3fr 7fr;
+  /* minmax(0, …) keeps the logo row from squeezing the coach photo column */
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
   gap: 56px;
   align-items: stretch;
 }
@@ -1373,13 +1374,13 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 36px;
+  gap: 28px;
 }
 
 .coaches-carousel-card {
   position: relative;
-  width: 140px;
-  height: 140px;
+  width: 100px;
+  height: 100px;
   cursor: pointer;
   background: transparent;
   border: none;
@@ -1395,8 +1396,8 @@ body::after {
   opacity: 0.4;
 }
 
-.coaches-carousel-card:nth-child(odd) { --step-y: -20px; }
-.coaches-carousel-card:nth-child(even) { --step-y: 20px; }
+.coaches-carousel-card:nth-child(odd) { --step-y: -14px; }
+.coaches-carousel-card:nth-child(even) { --step-y: 14px; }
 
 /* Gold zigzag connecting line between logos */
 .coaches-carousel-card:not(:last-child)::after {
@@ -1404,7 +1405,7 @@ body::after {
   position: absolute;
   top: 50%;
   left: 100%;
-  width: 50px;
+  width: 40px;
   height: 2px;
   background: var(--gold);
   transform-origin: 0 50%;
