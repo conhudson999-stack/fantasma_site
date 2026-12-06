@@ -40,23 +40,6 @@ if (heroIntroVideo && heroIntroPlayBtn) {
   })
 }
 
-// --- Contact gold line reveal ---
-const goldLine = document.querySelector('.contact-gold-line')
-if (goldLine) {
-  const goldLineObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          goldLine.classList.add('is-visible')
-          goldLineObserver.unobserve(goldLine)
-        }
-      })
-    },
-    { threshold: 0.1 }
-  )
-  goldLineObserver.observe(goldLine)
-}
-
 // ============================================
 // COACHES SECTION
 // ============================================
@@ -330,50 +313,6 @@ function setupCoachCarouselControls() {
     }, { passive: true })
   }
 
-}
-
-// --- Contact form ---
-const contactForm = document.getElementById('contactForm')
-
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault()
-
-    const submitBtn = contactForm.querySelector('button[type="submit"]')
-    const name = contactForm.querySelector('#name').value
-    const email = contactForm.querySelector('#email').value
-    const phone = contactForm.querySelector('#phone').value
-    const message = contactForm.querySelector('#message').value
-
-    submitBtn.disabled = true
-    submitBtn.textContent = 'Sending...'
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, phone, message }),
-      })
-      const result = await response.json()
-
-      if (result.success) {
-        contactForm.innerHTML = `
-          <div class="form-success">
-            <h3>MESSAGE SENT!</h3>
-            <p>Thanks ${name}! We'll get back to you within 24 hours. Check your email for a confirmation.</p>
-          </div>
-        `
-      } else {
-        submitBtn.disabled = false
-        submitBtn.textContent = 'Send Message'
-        alert(result.error || 'Something went wrong. Please try again or email us directly.')
-      }
-    } catch {
-      submitBtn.disabled = false
-      submitBtn.textContent = 'Send Message'
-      alert('Something went wrong. Please try again or email us directly.')
-    }
-  })
 }
 
 // Keyboard navigation for the coach team carousel
