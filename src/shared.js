@@ -1,6 +1,6 @@
 // ============================================
 // SHARED — Nav, scroll effects, mobile menu, reveal animations
-// Used by both index.html and booking.html
+// Used by index.html and formation.html
 // ============================================
 
 // --- Element references ---
