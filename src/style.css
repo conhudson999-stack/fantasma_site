@@ -4,6 +4,14 @@
    ============================================ */
 
 @font-face {
+  font-family: 'Caviar Dreams';
+  src: url('/fonts/CaviarDreams.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'MKX Title';
   src: url('/fonts/MKXTitle.ttf') format('truetype');
   /* skip # and @ — they render as a Mortal Kombat logo in this font */
@@ -36,7 +44,7 @@
   --dark-border: rgba(255, 255, 255, 0.06);
 
   --font-display: 'MKX Title', 'Arial Narrow', sans-serif;
-  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Caviar Dreams', system-ui, sans-serif;
   --max-width: 1280px;
   --section-padding: 140px 0;
   --radius: 12px;
@@ -1301,7 +1309,7 @@ body::after {
 .coach-header-title {
   font-family: var(--font-body);
   font-size: 0.78rem;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--dark-text-muted);
   letter-spacing: 0.5px;
 }
