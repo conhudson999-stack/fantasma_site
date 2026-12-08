@@ -7,11 +7,13 @@ const auth = require('./auth');
 const app = express();
 app.use(express.json());
 
-auth.mountAuth(app);        // /api/login, /api/logout — must be BEFORE requireAuth
-app.use(auth.requireAuth);  // everything below requires a valid cookie
-// Served from 'static/' (NOT 'public/') so Vercel does not auto-serve these files
-// from its CDN, which would bypass requireAuth. All requests route through the
-// function and are gated, then Express serves the assets.
+auth.mountAuth(app);        // /api/login, /api/logout (unused while the password gate is off)
+// Password gate is OFF at the owner's request: the dashboard is public.
+// To turn it back on, restore: app.use(auth.requireAuth);
+// Ask search engines not to index the public dashboard.
+app.use((req, res, next) => { res.setHeader('X-Robots-Tag', 'noindex, nofollow'); next(); });
+// Served from 'static/' (NOT 'public/') so every request goes through this
+// Express function (where a gate can sit) rather than Vercel's CDN.
 app.use(express.static(path.join(__dirname, 'static')));
 
 // ── Helpers ───────────────────────────────────────────────────────────
