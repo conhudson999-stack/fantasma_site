@@ -169,10 +169,8 @@ body::after {
 }
 
 .nav-logo-img {
-  height: 80px;
+  height: 76px;
   width: auto;
-  filter: grayscale(1) contrast(10) invert(1);
-  mix-blend-mode: multiply;
 }
 
 .nav-pill {
@@ -1853,7 +1851,7 @@ body::after {
   .navbar { top: 0; padding: 8px 0; }
   .navbar.scrolled { padding: 6px 0; }
 
-  .nav-logo-img { height: 48px; }
+  .nav-logo-img { height: 56px; }
 
   .nav-pill { display: none; }
   .nav-cta { display: none; }
@@ -3020,8 +3018,7 @@ body.ghost-mode .nav-cta:hover {
 }
 
 body.ghost-mode .nav-logo-img {
-  filter: grayscale(1) contrast(10) invert(0) brightness(2);
-  mix-blend-mode: screen;
+  filter: invert(1);
 }
 
 body.ghost-mode .nav-toggle span {
