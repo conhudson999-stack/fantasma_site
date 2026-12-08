@@ -1,4 +1,19 @@
 const path = require('path');
+const fs = require('fs');
+
+// LOCAL-ONLY DASHBOARD: when started on this computer (node dashboard/dashboard.cjs
+// or launch-dashboard.bat), read the Turso connection from the repo's .env.local
+// so the local app shows the real data. Must run before ./db creates its client.
+if (require.main === module) {
+  const envFile = path.join(__dirname, '..', '.env.local');
+  if (fs.existsSync(envFile)) {
+    for (const line of fs.readFileSync(envFile, 'utf8').split('\n')) {
+      const m = line.match(/^\s*(TURSO_DATABASE_URL|TURSO_AUTH_TOKEN)\s*=\s*(.*?)\s*$/);
+      if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+    }
+  }
+}
+
 const express = require('express');
 const db = require('./db');
 const auth = require('./auth');
@@ -6,6 +21,15 @@ const auth = require('./auth');
 // ── Express App ───────────────────────────────────────────────────────
 const app = express();
 app.use(express.json());
+
+// The online copy (Vercel) is switched OFF: the dashboard is local-only.
+// Every request to the deployed site gets a plain "offline" page and no data.
+if (process.env.VERCEL) {
+  app.use((req, res) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.status(404).type('text').send('Not found');
+  });
+}
 
 // Ask search engines never to index the dashboard.
 app.use((req, res, next) => { res.setHeader('X-Robots-Tag', 'noindex, nofollow'); next(); });
@@ -1148,7 +1172,8 @@ app.delete('/api/todos/:id', async (req, res) => {
 // ── Start Server ──────────────────────────────────────────────────────
 if (require.main === module) {
   const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => console.log(`Fantasma Dashboard running at http://localhost:${PORT}`));
+  // Bind to this computer only, so nobody else on the same Wi-Fi can open it.
+  app.listen(PORT, '127.0.0.1', () => console.log(`Fantasma Dashboard running at http://localhost:${PORT}`));
 }
 
 module.exports = app;
