@@ -351,9 +351,43 @@ body::after {
   image-rendering: high-quality;
 }
 
+/* Photo mosaic background (mirrors the About section) */
+.hero-mosaic {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-mosaic-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-mosaic-grid .hero-mosaic-wide { grid-column: span 2; }
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(232, 233, 235, 0.94) 0%, rgba(232, 233, 235, 0.86) 45%, rgba(232, 233, 235, 0.55) 100%);
+}
+
+.hero .hero-sub { color: rgba(4, 12, 20, 0.85); }
+
 .hero-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 32px;
@@ -470,6 +504,7 @@ body::after {
 
 .hero-scroll-indicator {
   position: absolute;
+  z-index: 2;
   bottom: 32px;
   left: 50%;
   transform: translateX(-50%);
@@ -1765,7 +1800,10 @@ body::after {
     gap: 48px;
   }
 
-  .about-mosaic-grid {
+  .hero-overlay { background: rgba(232, 233, 235, 0.86); }
+
+  .about-mosaic-grid,
+  .hero-mosaic-grid {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(4, 1fr);
   }
