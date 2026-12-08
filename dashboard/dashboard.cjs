@@ -7,11 +7,10 @@ const auth = require('./auth');
 const app = express();
 app.use(express.json());
 
-auth.mountAuth(app);        // /api/login, /api/logout (unused while the password gate is off)
-// Password gate is OFF at the owner's request: the dashboard is public.
-// To turn it back on, restore: app.use(auth.requireAuth);
-// Ask search engines not to index the public dashboard.
+// Ask search engines never to index the dashboard.
 app.use((req, res, next) => { res.setHeader('X-Robots-Tag', 'noindex, nofollow'); next(); });
+auth.mountAuth(app);        // /auth/google, /auth/google/callback, /api/logout — must be BEFORE requireAuth
+app.use(auth.requireAuth);  // Google sign-in gate; OFF (public) until GOOGLE_CLIENT_ID is set
 // Served from 'static/' (NOT 'public/') so every request goes through this
 // Express function (where a gate can sit) rather than Vercel's CDN.
 app.use(express.static(path.join(__dirname, 'static')));
