@@ -145,14 +145,13 @@ function renderCoachAccordion() {
 
       container.querySelectorAll('.coach-item').forEach(ci => {
         ci.classList.remove('active')
-        ci.querySelector('.coach-body').style.maxHeight = null
+        collapseCoachBody(ci.querySelector('.coach-body'))
         ci.querySelector('.coach-header').setAttribute('aria-expanded', 'false')
       })
 
       if (!wasActive) {
         item.classList.add('active')
-        const body = item.querySelector('.coach-body')
-        body.style.maxHeight = body.scrollHeight + 'px'
+        expandCoachBody(item.querySelector('.coach-body'))
         button.setAttribute('aria-expanded', 'true')
 
         if (index !== activeCoachIndex) {
@@ -165,8 +164,30 @@ function renderCoachAccordion() {
 
   const firstBody = container.querySelector('.coach-item.active .coach-body')
   if (firstBody) {
-    firstBody.style.maxHeight = firstBody.scrollHeight + 'px'
+    // Open with no height cap so late-loading photos/fonts can't clip it
+    firstBody.style.maxHeight = 'none'
   }
+}
+
+// Animate open to the measured height, then drop the cap so the body can
+// grow if images or fonts finish loading afterwards.
+function expandCoachBody(body) {
+  body.style.maxHeight = body.scrollHeight + 'px'
+  const onEnd = (e) => {
+    if (e.propertyName !== 'max-height') return
+    body.removeEventListener('transitionend', onEnd)
+    if (body.parentElement.classList.contains('active')) body.style.maxHeight = 'none'
+  }
+  body.addEventListener('transitionend', onEnd)
+}
+
+function collapseCoachBody(body) {
+  if (body.style.maxHeight === 'none') {
+    // Pin the current height first so the collapse can animate from it
+    body.style.maxHeight = body.scrollHeight + 'px'
+    void body.offsetHeight
+  }
+  body.style.maxHeight = null
 }
 
 function selectCoach(index) {
