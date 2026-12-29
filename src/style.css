@@ -3658,3 +3658,61 @@ body.ghost-mode .share-toast {
 }
 
 .program-row-features li { color: rgba(4, 12, 20, 0.68); }
+
+/* ============================================
+   SERVICE PAGES
+   ============================================ */
+.service-hero .section-title {
+  color: var(--dark-text);
+  font-size: clamp(2.25rem, 5.5vw, 4.75rem);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.service-hero .gold { display: block; }
+@media (min-width: 769px) { .service-hero { padding-top: 212px; } }
+
+.service-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 60px;
+  align-items: center;
+}
+
+.service-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 60%;
+  border-radius: var(--radius);
+}
+
+.service-copy p {
+  max-width: 65ch;
+  margin-bottom: 24px;
+  color: rgba(4, 12, 20, 0.75);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.service-copy p:first-child {
+  color: var(--dark-text);
+  font-size: 1.25rem;
+  line-height: 1.65;
+}
+
+.service-copy p a {
+  color: var(--dark-text);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+}
+
+.service-copy .btn { margin-top: 8px; }
+
+@media (max-width: 768px) {
+  .service-hero { padding: 128px 0 56px; }
+  .service.section { padding: 56px 0 80px; }
+  .service-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}

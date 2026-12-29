@@ -7,6 +7,9 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         privacy: resolve(__dirname, 'privacy.html'),
+        privateTraining: resolve(__dirname, 'private-soccer-training-wilmington-nc.html'),
+        smallGroup: resolve(__dirname, 'small-group-soccer-training-wilmington-nc.html'),
+        collegePathway: resolve(__dirname, 'college-pathway-soccer-training-wilmington-nc.html'),
       },
     },
   },
