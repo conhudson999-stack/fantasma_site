@@ -18,7 +18,7 @@ const coachesData = [
     name: 'Connor Hudson',
     title: 'Head Coach — Wilmington, NC (Founder)',
     photo: '/connor-profile.jpeg',
-    bio: 'Former NCAA Division 1 and semi-professional player whose deep, unconditional love for the game drives everything he does. Connor founded Fantasma to provide elite training from coaches you can trust, while serving the ultimate goal of spreading the word of God.',
+    bio: 'Former NCAA Division 1 and semi-professional player whose deep, unconditional love for the game drives everything he does. Connor founded Fantasma to provide elite training from a coach you can trust, while serving the ultimate goal of spreading the word of God.',
     teams: [
       {
         logo: '/FR_logo.png',
@@ -67,31 +67,6 @@ const coachesData = [
         years: 'Fall 2026',
         glowColor: '#EEC03F',
         description: 'Served as assistant coach for the Norwin boys varsity team, helping lead the Knights to an undefeated regular season at 17-0-1. Norwin earned the No. 1 seed in the playoffs for the first time in school history, and the coaching staff was named District Coach of the Year.'
-      }
-    ]
-  },
-  {
-    id: 'colton-hudson',
-    name: 'Colton Hudson',
-    title: 'Head Coach — Pittsburgh, PA',
-    photo: '/colton-profile.jpeg',
-    bio: 'Two-time NCAA DIII All-American, two-time Conference Defensive Player of the Year, and WPIAL champion whose relentless work ethic and love for competing have defined his career. Colton is a born leader who captained teams at every level and thrives in the biggest moments.',
-    teams: [
-      {
-        logo: '/FR_logo.png',
-        name: 'Franklin Regional',
-        location: 'Murrysville, PA',
-        years: '2017 – 2021',
-        glowColor: '#C5A55A',
-        description: 'A standout at one of Western Pennsylvania\u2019s premier high school programs. Multiple-time All-WPIAL selection who captained the team his junior and senior years. Won a WPIAL championship in 2019 and led multiple state tournament runs throughout his career, establishing himself as one of the top defenders in the region.'
-      },
-      {
-        logo: '/grove_logo.png',
-        name: 'Grove City College',
-        location: 'Grove City, PA',
-        years: '2022 – Present',
-        glowColor: '#E00000',
-        description: 'Heading into his senior year in fall 2026, Colton has been a cornerstone of the Grove City defense. He has made three Presidents Athletic Conference Tournament Final appearances. In fall 2025, he helped lead the team to its first conference final victory since 2005, punching the program\u2019s first ever ticket to the NCAA DIII National Tournament. That season, Colton earned Conference Defensive Player of the Year and was named a United Soccer Coaches NCAA DIII 3rd Team All-American.'
       }
     ]
   }
