@@ -3678,15 +3678,22 @@ body.ghost-mode .share-toast {
   align-items: center;
 }
 
+/* Photos always show whole: capped by height, never cropped */
 .service-photo {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 60%;
+  max-width: 100%;
+  max-height: 760px;
   border-radius: var(--radius);
 }
+
+.service-photo--inline {
+  max-height: 480px;
+  margin: 8px 0 32px;
+}
+
+.service-layout--top { align-items: start; }
 
 .service-copy p {
   max-width: 65ch;
