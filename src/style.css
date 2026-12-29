@@ -1893,7 +1893,7 @@ body::after {
   }
 
   .coaches-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
     align-items: start;
   }
@@ -3715,4 +3715,47 @@ body.ghost-mode .share-toast {
   .service-hero { padding: 128px 0 56px; }
   .service.section { padding: 56px 0 80px; }
   .service-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
+
+/* ============================================
+   FAQ
+   Question on the left, answer on the right, hairline between rows
+   ============================================ */
+.faq-list {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  max-width: 1080px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.faq-list h3,
+.faq-list p {
+  padding: 28px 0;
+  border-top: 1px solid var(--dark-border);
+}
+
+.faq-list h3 {
+  padding-right: 40px;
+  color: var(--white);
+  font-size: 1.2rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.faq-list p {
+  color: rgba(4, 12, 20, 0.75);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+body.ghost-mode .faq-list h3 { color: #e0eef5; }
+body.ghost-mode .faq-list p { color: rgba(150, 210, 220, 0.75); }
+body.ghost-mode .faq-list,
+body.ghost-mode .faq-list > * { border-color: rgba(0, 255, 200, 0.12); }
+
+@media (max-width: 768px) {
+  .faq-list { grid-template-columns: minmax(0, 1fr); }
+  .faq-list h3 { padding: 24px 0 8px; }
+  .faq-list p { padding: 0 0 24px; border-top: 0; }
 }
